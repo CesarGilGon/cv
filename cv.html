@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>César Gil — CV · Redes y soporte técnico</title>
+  <meta name="description" content="CV de César Gil, estudiante de CFGM en Sistemas Microinformáticos y Redes con experiencia en soporte remoto de redes y fibra óptica. Busca prácticas Erasmus+ de 500 h (marzo–mayo de 2027).">
+  <meta name="author" content="César Gil">
+  <meta name="theme-color" content="#122850">
+
+  <!-- Idioma inicial: ?lang=es|en > elección guardada > idioma del navegador (inglés → EN, resto → ES).
+       Se ejecuta antes de pintar para evitar parpadeos. -->
+  <script>
+    (function () {
+      var d = document.documentElement, l = 'es';
+      try {
+        var q = new URLSearchParams(location.search).get('lang'), s = null;
+        try { s = localStorage.getItem('cv-lang'); } catch (e) {}
+        if (q === 'es' || q === 'en') l = q;
+        else if (s === 'es' || s === 'en') l = s;
+        else if (((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().indexOf('en') === 0) l = 'en';
+      } catch (e) {}
+      d.lang = l;
+      d.className += ' js';
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:          #1B3A6B;
+      --navy-dark:     #122850;
+      --orange:        #F5821F;   /* decoración (franjas, viñetas) */
+      --orange-on-navy:#FF9A3C;   /* texto naranja sobre azul   · 5,33:1 */
+      --orange-on-white:#B45309;  /* texto naranja sobre blanco · 5,02:1 */
+      --light:         #EEF2FA;
+      --text:          #3D3D3D;   /* 10,86:1 */
+      --muted:         #595959;   /* 7,00:1  */
+      --on-navy:       #F1F5FC;   /* 10,30:1 */
+      --on-navy-soft:  #C9D6EE;   /* 7,69:1  */
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    /* Selector de idioma: solo se ve el idioma activo (atributo lang del <html>) */
+    html[lang="es"] [lang="en"],
+    html[lang="en"] [lang="es"] { display: none !important; }
+
+    body {
+      font-family: 'Inter', Calibri, Arial, sans-serif;
+      background: var(--navy-dark);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ul { list-style: none; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    /* ══ BARRA DE IDIOMA (no se imprime) ══ */
+    .toolbar {
+      display: none;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 14px;
+      background: var(--navy-dark);
+    }
+    .js .toolbar { display: flex; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--on-navy-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang-switch button {
+      font: 700 9pt/1 'Inter', Arial, sans-serif;
+      letter-spacing: .5px;
+      padding: 9px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--on-navy);
+      cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] { background: var(--orange); color: var(--navy-dark); }
+    .pdf-link { font-size: 9pt; font-weight: 600; color: var(--on-navy); text-underline-offset: 3px; }
+
+    /* ══ MÓVIL (base) ══ */
+    .cv { background: #fff; display: flex; flex-direction: column; }
+    .cv-body { flex: 1; display: flex; flex-direction: column; }
+
+    .sidebar { background: var(--navy); color: var(--on-navy); padding: 22px 16px 18px; flex-shrink: 0; }
+    .s-name { font-size: 22pt; font-weight: 800; line-height: 1.05; letter-spacing: -.5px; color: #fff; margin-bottom: 6px; }
+    .s-title { font-size: 9.5pt; font-weight: 600; color: var(--orange-on-navy); line-height: 1.35; }
+    .s-blocks { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+    @media (min-width: 480px) { .s-blocks { grid-template-columns: 1fr 1fr; gap: 16px 24px; } }
+    .s-section {
+      font-size: 8pt; font-weight: 700; color: var(--orange-on-navy);
+      text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px;
+    }
+    .s-list li { font-size: 9.5pt; line-height: 1.45; margin-bottom: 3px; }
+    .s-list a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 2px; }
+    .skill { margin-bottom: 7px; }
+    .skill-title { font-size: 9.5pt; font-weight: 700; color: #fff; }
+    .skill p { font-size: 9.5pt; line-height: 1.45; }
+
+    .content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .top-stripe { height: 5px; background: linear-gradient(90deg, var(--orange) 0%, var(--navy) 100%); flex-shrink: 0; }
+    .content-inner { padding: 18px 16px 16px; flex: 1; }
+
+    .sec { margin-bottom: 14px; }
+    .sec-title {
+      font-size: 10pt; font-weight: 700; color: var(--navy);
+      text-transform: uppercase; letter-spacing: .8px;
+      border-bottom: 2px solid var(--orange); padding-bottom: 3px; margin-bottom: 8px;
+    }
+    .profile p { font-size: 10pt; line-height: 1.55; }
+    .profile p + p { margin-top: 6px; }
+    .profile .placement {
+      background: var(--light); border-left: 3px solid var(--orange);
+      padding: 6px 9px; margin-top: 8px;
+    }
+
+    .job { margin-bottom: 10px; break-inside: avoid; }
+    .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; }
+    .job-title { font-size: 10.5pt; font-weight: 700; color: var(--navy); }
+    .job-date { font-size: 9pt; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .job-date.hot { color: var(--orange-on-white); }
+    .job-company { font-size: 9pt; color: var(--muted); margin-bottom: 3px; }
+    .job-list { font-size: 9.5pt; line-height: 1.45; }
+    .job-list li { position: relative; padding-left: 12px; margin-bottom: 2px; }
+    .job-list li::before {
+      content: ''; position: absolute; left: 1px; top: .62em;
+      width: 4px; height: 4px; border-radius: 50%; background: var(--orange);
+    }
+
+    .cv-footer {
+      background: var(--navy-dark); border-top: 2px solid var(--orange);
+      color: var(--on-navy); text-align: center; font-size: 9pt; padding: 8px 10px; flex-shrink: 0;
+    }
+    .cv-footer a { color: var(--orange-on-navy); font-weight: 700; }
+
+    /* ══ ESCRITORIO E IMPRESIÓN — hoja A4 ══ */
+    @media screen and (min-width: 750px), print {
+      body { background: #cdd3df; padding: 24px 10px; }
+      .page { width: 210mm; margin: 0 auto; }
+      .toolbar { background: transparent; padding: 0 0 8px; }
+      .lang-switch { border-color: var(--navy); }
+      .lang-switch button { color: var(--navy); padding: 6px 13px; }
+      .lang-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+      .pdf-link { color: var(--navy); }
+
+      .cv { width: 210mm; min-height: 297mm; box-shadow: 0 8px 40px rgba(0,0,0,.2); }
+      .cv-body { flex-direction: row; }
+
+      .sidebar { width: 68mm; padding: 26px 16px 20px 18px; }
+      .s-name { font-size: 24pt; }
+      .s-title { font-size: 9.5pt; }
+      .s-blocks { display: block; margin-top: 20px; }
+      .s-block + .s-block { border-top: 1px solid rgba(245,130,31,.45); margin-top: 12px; padding-top: 12px; }
+      .s-section { font-size: 8pt; }
+      .s-list li { font-size: 9pt; }
+      .skill { margin-bottom: 6px; }
+      .skill-title, .skill p { font-size: 9pt; }
+
+      .content-inner { padding: 18px 18px 14px 20px; }
+      .sec { margin-bottom: 12px; }
+      .sec-title { font-size: 9.5pt; }
+      .profile p { font-size: 9pt; }
+      .job { margin-bottom: 8px; }
+      .job-title { font-size: 10pt; }
+      .job-date, .job-company { font-size: 9pt; }
+      .job-list { font-size: 9pt; }
+      .job-list li { margin-bottom: 1px; }
+
+      .cv-footer { font-size: 8.5pt; padding: 6px 10px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      html, body { background: #fff !important; padding: 0 !important; }
+      .toolbar { display: none !important; }
+      .cv { box-shadow: none; min-height: 296mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="toolbar" role="group" aria-label="Idioma / Language">
+      <a class="pdf-link" id="pdf-link" href="cesar_gil_cv.pdf" download>
+        <span lang="es">Descargar PDF</span><span lang="en">Download PDF</span>
+      </a>
+      <div class="lang-switch">
+        <button type="button" data-set-lang="es" aria-pressed="true" title="Español">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+    </div>
+
+    <article class="cv">
+      <div class="cv-body">
+
+        <!-- ══ BARRA LATERAL ══ -->
+        <aside class="sidebar">
+          <header>
+            <h1 class="s-name">César<br>Gil</h1>
+            <p class="s-title">
+              <span lang="es">Estudiante de Sistemas<br>Microinformáticos y Redes</span>
+              <span lang="en">Microcomputer Systems<br>&amp; Networks student</span>
+            </p>
+          </header>
+
+          <div class="s-blocks">
+
+            <section class="s-block">
+              <h2 class="s-section"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+              <ul class="s-list">
+                <li><a href="tel:+34634344541">+34 634 344 541</a></li>
+                <li><a href="mailto:cesar.gil.g@gmail.com">cesar.gil.g@gmail.com</a></li>
+                <li><a href="https://cesargil.dev">cesargil.dev</a></li>
+                <li>
+                  <span lang="es">Santiago de Compostela, Galicia</span>
+                  <span lang="en">Santiago de Compostela, Galicia (Spain)</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="s-block">
+              <h2 class="s-section"><span lang="es">Idiomas</span><span lang="en">Languages</span></h2>
+              <ul class="s-list">
+                <li><span lang="es">Español — Nativo</span><span lang="en">Spanish — Native</span></li>
+                <li><span lang="es">Gallego — Nativo</span><span lang="en">Galician — Native</span></li>
+                <li><span lang="es">Inglés — cursando B2 (MCER)</span><span lang="en">English — studying B2 (CEFR)</span></li>
+              </ul>
+            </section>
+
+            <section class="s-block">
+              <h2 class="s-section"><span lang="es">Conocimientos técnicos</span><span lang="en">Technical skills</span></h2>
+              <div class="skill">
+                <h3 class="skill-title"><span lang="es">Redes</span><span lang="en">Networking</span></h3>
+                <p>
+                  <span lang="es">LAN / WAN, WiFi, TCP/IP, VLAN, fibra óptica, configuración de routers, diagnóstico remoto</span>
+                  <span lang="en">LAN / WAN, WiFi, TCP/IP, VLAN, fibre optics, router configuration, remote diagnostics</span>
+                </p>
+              </div>
+              <div class="skill">
+                <h3 class="skill-title"><span lang="es">Sistemas</span><span lang="en">Systems</span></h3>
+                <p>
+                  <span lang="es">Windows y Windows Server, Linux y Linux Server, montaje y reparación de hardware, soporte a usuario final</span>
+                  <span lang="en">Windows and Windows Server, Linux and Linux Server, hardware assembly and repair, end-user support</span>
+                </p>
+              </div>
+              <div class="skill">
+                <h3 class="skill-title"><span lang="es">Servicios (en el CFGM)</span><span lang="en">Services (in the CFGM)</span></h3>
+                <p>
+                  <span lang="es">Active Directory (Windows), servidor DHCP isc-dhcp-server (Linux), servidor web Apache (Windows y Linux)</span>
+                  <span lang="en">Active Directory (Windows), DHCP server isc-dhcp-server (Linux), Apache web server (Windows and Linux)</span>
+                </p>
+              </div>
+              <div class="skill">
+                <h3 class="skill-title"><span lang="es">Ofimática</span><span lang="en">Office</span></h3>
+                <p>
+                  <span lang="es">Nivel avanzado: procesador de texto, hojas de cálculo, Access y presentaciones.</span>
+                  <span lang="en">Advanced level: word processing, spreadsheets, Access and presentations.</span>
+                </p>
+              </div>
+              <div class="skill">
+                <h3 class="skill-title"><span lang="es">Desarrollo web</span><span lang="en">Web development</span></h3>
+                <p><span lang="es">Fullstack web developer (bootcamp, 2021)</span><span lang="en">Full-stack web developer (bootcamp, 2021)</span></p>
+              </div>
+              <div class="skill">
+                <h3 class="skill-title">Multimedia</h3>
+                <p>
+                  <span lang="es">Sony Vegas (vídeo), Reaper (audio; adaptable a otros programas), Photoshop y GIMP (más soltura con Photoshop)</span>
+                  <span lang="en">Sony Vegas (video), Reaper (audio; adaptable to other audio software), Photoshop and GIMP (more fluent in Photoshop)</span>
+                </p>
+              </div>
+            </section>
+
+            <section class="s-block">
+              <h2 class="s-section"><span lang="es">Movilidad</span><span lang="en">Mobility</span></h2>
+              <ul class="s-list">
+                <li><span lang="es">Movilidad plena</span><span lang="en">Full mobility · willing to relocate to the UK</span></li>
+                <li><span lang="es">Carné B y C · vehículo propio</span><span lang="en">Driving licence (B and C)</span></li>
+              </ul>
+            </section>
+
+          </div>
+        </aside>
+
+        <!-- ══ CONTENIDO ══ -->
+        <main class="content">
+          <div class="top-stripe"></div>
+          <div class="content-inner">
+
+            <section class="sec profile">
+              <h2 class="sec-title"><span lang="es">Perfil profesional</span><span lang="en">Professional profile</span></h2>
+              <div lang="es">
+                <p>Estudiante de CFGM en Sistemas Microinformáticos y Redes (finalización prevista en 2027). Vocación informática y autodidacta, con experiencia en soporte técnico, redes y reparación de equipos. Busco prácticas en cualquier área de IT: redes, software, soporte remoto o atención al cliente.</p>
+                <p class="placement"><strong>Prácticas buscadas:</strong> 500&nbsp;h de FCT en una empresa de IT (marzo–mayo de 2027). Sin remuneración y sin coste para la empresa. Gestión a cargo del IES Antón Losada Diéguez dentro del programa Erasmus+.</p>
+              </div>
+              <div lang="en">
+                <p>Vocational student in Microcomputer Systems and Networks (Spanish intermediate qualification, CFGM, due 2027). Self-taught, with a genuine vocation for IT and experience in technical support, networks and equipment repair. Seeking a placement in any IT area: networks, software, remote support or customer service.</p>
+                <p class="placement"><strong>Placement sought:</strong> a 500-hour work placement at an IT company (March–May 2027). Unpaid and at no cost to the host. Arrangements handled by IES Antón Losada Diéguez under the Erasmus+ programme.</p>
+              </div>
+            </section>
+
+            <section class="sec">
+              <h2 class="sec-title"><span lang="es">Formación</span><span lang="en">Education</span></h2>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">CFGM Sistemas Microinformáticos y Redes (SMR)</span><span lang="en">CFGM Microcomputer Systems and Networks (SMR)</span></h3>
+                  <p class="job-date hot"><span lang="es">2025&nbsp;–&nbsp;2027 · en curso</span><span lang="en">2025&nbsp;–&nbsp;2027 · in progress</span></p>
+                </div>
+                <p class="job-company"><span lang="es">IES Antón Losada Diéguez · Formación Profesional reglada · Galicia</span><span lang="en">IES Antón Losada Diéguez · Intermediate vocational education · Galicia</span></p>
+                <ul class="job-list">
+                  <li>
+                    <span lang="es">1.º aprobado: montaje y mantenimiento de equipos, sistemas operativos, redes locales, ofimática y seguridad básica. 2.º en curso: Windows Server y Linux Server, servicios en red (DNS, DHCP, FTP, correo, web, Active Directory), seguridad y aplicaciones web.</span>
+                    <span lang="en">Year 1 passed: computer assembly and maintenance, operating systems, local networks, office software and basic security. Year 2 in progress: Windows Server and Linux Server, network services (DNS, DHCP, FTP, email, web, Active Directory), security and web applications.</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">Bootcamp Fullstack Web Developer</span><span lang="en">Full-Stack Web Developer Bootcamp</span></h3>
+                  <p class="job-date">2021 · 800&nbsp;h</p>
+                </div>
+                <p class="job-company">Codenotch</p>
+              </article>
+            </section>
+
+            <section class="sec">
+              <h2 class="sec-title"><span lang="es">Experiencia profesional</span><span lang="en">Work experience</span></h2>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">Conserje · Soporte técnico</span><span lang="en">Caretaker · In-house Technical Support</span></h3>
+                  <p class="job-date">2017&nbsp;–&nbsp;2025</p>
+                </div>
+                <p class="job-company"><span lang="es">Escola Municipal de Música · Santiago de Compostela · más de 400 alumnos</span><span lang="en">Escola Municipal de Música · Santiago de Compostela · 400+ students</span></p>
+                <ul class="job-list">
+                  <li>
+                    <span lang="es">Mantenimiento de los equipos de varios profesores y de los 4 ordenadores de la escuela, de la red y de los equipos eléctricos y electrónicos.</span>
+                    <span lang="en">Maintained the equipment of several teachers and the school's own 4 computers, plus its network and electrical and electronic equipment.</span>
+                  </li>
+                  <li>
+                    <span lang="es">Persona de referencia para todas las incidencias técnicas, entre 2 y 5 por semana (equipos sin red, fallos de Sibelius, hardware…); diagnóstico en coordinación con el Ayuntamiento.</span>
+                    <span lang="en">Go-to person for every technical issue, 2–5 a week (PCs not connecting, Sibelius faults, hardware…); diagnosed in coordination with the City Council.</span>
+                  </li>
+                  <li>
+                    <span lang="es">Técnico audiovisual: producción y edición de vídeo y audio.</span>
+                    <span lang="en">Audiovisual technician: video and audio production and editing.</span>
+                  </li>
+                  <li>
+                    <span lang="es">Excedencia voluntaria desde septiembre de 2025 para cursar el CFGM; pausa en 2018 por otro empleo (Circet).</span>
+                    <span lang="en">Voluntary leave of absence since September 2025 to study the CFGM; break in 2018 for another job (Circet).</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">Técnico Instalador de Fibra Óptica</span><span lang="en">Fibre-Optic Installation Technician</span></h3>
+                  <p class="job-date"><span lang="es">2018 · 4–5 meses</span><span lang="en">2018 · 4–5 months</span></p>
+                </div>
+                <p class="job-company">Circet Cableven S.L.U.</p>
+                <ul class="job-list">
+                  <li>
+                    <span lang="es">Instalación de fibra óptica en domicilios particulares: tendido de cable, montaje de equipos de red y adaptación a las particularidades constructivas de cada vivienda.</span>
+                    <span lang="en">Installed fibre optics in private homes: cable laying, network equipment set-up and adaptation to each home's construction constraints.</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">Teleoperador de Soporte Técnico</span><span lang="en">Technical Support Call-Centre Agent</span></h3>
+                  <p class="job-date">2014&nbsp;–&nbsp;2016</p>
+                </div>
+                <p class="job-company"><span lang="es">OCEANS Telefonía · operador de telecomunicaciones gallego</span><span lang="en">OCEANS Telefonía · Galician telecom operator</span></p>
+                <ul class="job-list">
+                  <li>
+                    <span lang="es">Soporte remoto mediante túnel IP y acceso a los routers de los clientes desde el navegador.</span>
+                    <span lang="en">Provided remote support through an IP tunnel, accessing customers' routers from the browser.</span>
+                  </li>
+                  <li>
+                    <span lang="es">Configuración de routers guiando al cliente por teléfono, en tiempo real y sin acceso físico al equipo.</span>
+                    <span lang="en">Configured routers by guiding customers over the phone in real time, with no physical access to the device.</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="job-header">
+                  <h3 class="job-title"><span lang="es">Propietario · Cibercafé</span><span lang="en">Owner · Internet café</span></h3>
+                  <p class="job-date"><span lang="es">Antes de 2014</span><span lang="en">Before 2014</span></p>
+                </div>
+                <p class="job-company">Galicia</p>
+                <ul class="job-list">
+                  <li>
+                    <span lang="es">Negocio propio con 20 equipos: gestión de hardware, software y red.</span>
+                    <span lang="en">Own business with 20 workstations: hardware, software and network management.</span>
+                  </li>
+                </ul>
+              </article>
+            </section>
+
+          </div>
+        </main>
+      </div>
+
+      <footer class="cv-footer">
+        <span lang="es">Perfil completo y experiencia detallada en</span><span lang="en">Full profile and detailed experience at</span>
+        <a href="https://cesargil.dev">cesargil.dev</a>
+      </footer>
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var T = {
+        es: { title: 'César Gil — CV · Redes y soporte técnico',
+              desc:  'CV de César Gil, estudiante de CFGM en Sistemas Microinformáticos y Redes con experiencia en soporte remoto de redes y fibra óptica. Busca prácticas Erasmus+ de 500 h (marzo–mayo de 2027).',
+              pdf:   'cesar_gil_cv.pdf', name: 'Cesar_Gil_CV.pdf' },
+        en: { title: 'César Gil — CV · Networking & IT Support',
+              desc:  'CV of César Gil, vocational student in Microcomputer Systems and Networks with experience in remote network support and fibre optics. Seeking a 500-hour Erasmus+ placement (March–May 2027).',
+              pdf:   'cesar_gil_cv_en.pdf', name: 'Cesar_Gil_CV_EN.pdf' }
+      };
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var pdf  = document.getElementById('pdf-link');
+      var meta = document.querySelector('meta[name="description"]');
+
+      function apply(l) {
+        d.lang = l;
+        document.title = T[l].title;
+        if (meta) meta.setAttribute('content', T[l].desc);
+        if (pdf)  { pdf.setAttribute('href', T[l].pdf); pdf.setAttribute('download', T[l].name); }
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === l ? 'true' : 'false');
+        }
+      }
+
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () {
+          var l = this.getAttribute('data-set-lang');
+          apply(l);
+          try { localStorage.setItem('cv-lang', l); } catch (e) {}
+          try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
+        });
+      }
+      apply(d.lang === 'en' ? 'en' : 'es');
+    })();
+  </script>
+</body>
+</html>
